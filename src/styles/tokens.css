@@ -1,0 +1,34 @@
+:root {
+  /* Palette */
+  --bg-0: #06080d;
+  --bg-1: #0a0e16;
+  --bg-2: #11161f;
+  --text-1: #f4f7fc;
+  --text-2: rgba(226, 234, 248, 0.62);
+  --text-3: rgba(226, 234, 248, 0.4);
+  --accent: #dfe9ff;
+  --accent-cyan: #8fe6ff;
+
+  /* Glass surfaces */
+  --glass-fill: linear-gradient(
+    135deg,
+    rgba(38, 45, 60, 0.55),
+    rgba(12, 15, 22, 0.68)
+  );
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --glass-blur: blur(26px) saturate(130%);
+
+  /* Shape and depth */
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 26px;
+  --shadow-panel: 0 24px 60px -24px rgba(0, 0, 0, 0.75);
+
+  /* Typography */
+  --font-sans: "Segoe UI Variable Display", "Segoe UI", Inter, system-ui,
+    -apple-system, sans-serif;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
