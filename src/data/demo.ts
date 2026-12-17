@@ -4,10 +4,11 @@ import type { AlbumPreview, NavItem, TrackPreview } from "../types/app";
 
 export const NAV_ITEMS: NavItem[] = [
   { id: "music", label: "Music" },
+  { id: "media", label: "Media" },
   { id: "library", label: "Library" },
-  { id: "albums", label: "Albums" },
   { id: "playlists", label: "Playlists" },
   { id: "discover", label: "Discover" },
+  { id: "radio", label: "Radio" },
 ];
 
 export const ALBUMS: AlbumPreview[] = [
@@ -66,6 +67,30 @@ export const ALBUMS: AlbumPreview[] = [
     coverClass: "cover-cyber",
     coverLabel: "CYBER",
     coverSub: "LOUNGE",
+  },
+  {
+    id: "midnight-circuit",
+    title: "Midnight Circuit",
+    artist: "Neon Harbor",
+    coverClass: "cover-circuit",
+    coverLabel: "MIDNIGHT",
+    coverSub: "CIRCUIT",
+  },
+  {
+    id: "glass-horizon",
+    title: "Glass Horizon",
+    artist: "Avara",
+    coverClass: "cover-horizon",
+    coverLabel: "GLASS",
+    coverSub: "HORIZON",
+  },
+  {
+    id: "polar-static",
+    title: "Polar Static",
+    artist: "Sora Fields",
+    coverClass: "cover-polar",
+    coverLabel: "POLAR",
+    coverSub: "STATIC",
   },
 ];
 

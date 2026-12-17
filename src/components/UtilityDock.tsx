@@ -100,11 +100,14 @@ const DOCK_ITEMS: DockItem[] = [
   },
 ];
 
-/** Bottom-right utility dock with the visualizer beneath it. */
+/**
+ * Unified bottom-right HUD: the control bar and the visualizer live inside a
+ * single glass panel that extends to the bottom edge of the window.
+ */
 export function UtilityDock() {
   return (
-    <div className="dock-wrap">
-      <nav className="dock glass-panel" aria-label="Player utilities">
+    <section className="hud glass-panel" aria-label="Player utilities and visualizer">
+      <nav className="hud-controls" aria-label="Player utilities">
         {DOCK_ITEMS.map((item) => (
           <button key={item.id} type="button" className="dock-item">
             {item.icon}
@@ -112,7 +115,9 @@ export function UtilityDock() {
           </button>
         ))}
       </nav>
-      <Visualizer />
-    </div>
+      <div className="hud-visualizer">
+        <Visualizer />
+      </div>
+    </section>
   );
 }

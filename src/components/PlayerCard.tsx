@@ -5,38 +5,38 @@ interface PlayerCardProps {
   track: TrackPreview;
 }
 
-/** Large glassmorphism player: metadata, progress, transport and extra controls. */
+/**
+ * Main glass player. Metadata sits on the left, the raised 190px artwork frame
+ * on the right, the progress rail spans the full width beneath them and the
+ * transport row runs along the bottom with the extra pills pinned right.
+ */
 export function PlayerCard({ track }: PlayerCardProps) {
   return (
     <section className="player-card glass-panel" aria-label="Now playing">
-      <div className="player-head">
-        <div className="player-info">
-          <h2 className="player-title">{track.title}</h2>
-          <p className="player-subtitle">{track.subtitle}</p>
-          <p className="player-time">
-            {track.elapsed} <span>/ {track.duration}</span>
-          </p>
+      <div className="player-info">
+        <h2 className="player-title">{track.title}</h2>
+        <p className="player-subtitle">{track.subtitle}</p>
+        <p className="player-time">
+          {track.elapsed} <span>/ {track.duration}</span>
+        </p>
+      </div>
 
-          <div className="player-progress">
-            <span>{track.elapsed}</span>
-            <div
-              className="progress-rail"
-              role="slider"
-              aria-label="Playback position"
-              aria-valuemin={0}
-              aria-valuemax={100}
-              aria-valuenow={track.progress}
-              tabIndex={0}
-            >
-              <div className="progress-value" style={{ width: `${track.progress}%` }}>
-                <span className="progress-thumb" />
-              </div>
-            </div>
-            <span>{track.duration}</span>
+      <div className="player-progress">
+        <span className="progress-time">{track.elapsed}</span>
+        <div
+          className="progress-rail"
+          role="slider"
+          aria-label="Playback position"
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={track.progress}
+          tabIndex={0}
+        >
+          <div className="progress-value" style={{ width: `${track.progress}%` }}>
+            <span className="progress-thumb" />
           </div>
         </div>
-
-        <VinylArt />
+        <span className="progress-time">{track.duration}</span>
       </div>
 
       <div className="player-controls">
@@ -98,6 +98,8 @@ export function PlayerCard({ track }: PlayerCardProps) {
           </button>
         </div>
       </div>
+
+      <VinylArt />
     </section>
   );
 }

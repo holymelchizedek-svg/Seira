@@ -6,37 +6,43 @@ interface AlbumShelfProps {
   onSelect: (id: string) => void;
 }
 
-/** Horizontally scrolling album tiles with the selected album caption below. */
+/**
+ * Horizontally scrolling collection carousel. Every tile shows its collection
+ * name beneath it; the selected tile is slightly enlarged with a brighter,
+ * two-line caption including the artist.
+ */
 export function AlbumShelf({ albums, selectedId, onSelect }: AlbumShelfProps) {
-  const selected = albums.find((album) => album.id === selectedId) ?? albums[0];
-
   return (
-    <section className="shelf" aria-label="Albums">
+    <section className="shelf" aria-label="Collections">
       <div className="shelf-row">
         {albums.map((album) => {
-          const isSelected = album.id === selected.id;
+          const isSelected = album.id === selectedId;
           return (
-            <button
+            <div
               key={album.id}
-              type="button"
-              className={`album-tile${isSelected ? " selected" : ""}`}
-              onClick={() => onSelect(album.id)}
-              aria-pressed={isSelected}
-              title={`${album.title} — ${album.artist}`}
+              className={`album-item${isSelected ? " selected" : ""}`}
             >
-              <span className={`album-cover ${album.coverClass}`}>
-                <span className="cover-label">{album.coverLabel}</span>
-                <span className="cover-sub">{album.coverSub}</span>
-              </span>
-            </button>
+              <button
+                type="button"
+                className="album-tile"
+                onClick={() => onSelect(album.id)}
+                aria-pressed={isSelected}
+                title={`${album.title} — ${album.artist}`}
+              >
+                <span className={`album-cover ${album.coverClass}`}>
+                  <span className="cover-label">{album.coverLabel}</span>
+                  <span className="cover-sub">{album.coverSub}</span>
+                </span>
+              </button>
+
+              <div className="album-caption">
+                <span className="caption-title">{album.title}</span>
+                <span className="caption-artist">— {album.artist}</span>
+              </div>
+            </div>
           );
         })}
       </div>
-
-      <p className="shelf-caption">
-        {selected.title}
-        <span> — {selected.artist}</span>
-      </p>
     </section>
   );
 }

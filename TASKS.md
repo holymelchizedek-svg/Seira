@@ -14,6 +14,9 @@ Granular checklist. Check items off as they land and keep `PROJECT_STATE.md` in 
 - [x] Responsive adjustments for smaller windows
 - [x] Add docs: `AGENTS.md`, `README.md`, `PROJECT_STATE.md`, `ROADMAP.md`, `TASKS.md`, `CHANGELOG.md`
 - [x] Verify `npm run build`, `cargo check`, and desktop launch
+- [x] Redesign layout to match reference composition (wide spaced nav, right-aligned collection shelf with captions, raised 190px artwork, unified flush-bottom HUD + visualizer)
+- [x] Add functional Radio navigation placeholder and verify view switching
+- [x] Fix frameless drag permission and verify responsiveness at 1024×680, 1344×756 and 1920×1080
 
 ## M1 — Audio playback core (next)
 

@@ -1,10 +1,18 @@
-const BARS = [
-  10, 16, 8, 22, 30, 14, 24, 38, 20, 12, 28, 44, 26, 16, 34, 22, 10, 18, 30, 40, 24, 14,
-  8, 20, 32, 46, 28, 16, 24, 36, 18, 12, 26, 34, 20, 10, 16, 28, 22, 14, 8, 18, 24, 12,
-  30, 38, 20, 10, 16, 26, 14, 8, 22, 32, 18, 12, 24, 36, 20, 10,
-];
+const BAR_COUNT = 120;
 
-/** Animated spectrum-style visualizer for the utility dock. */
+/** Deterministic pseudo-random heights shaped into a soft centre-weighted envelope. */
+const BARS = Array.from({ length: BAR_COUNT }, (_, index) => {
+  const seed = Math.sin((index + 1) * 12.9898) * 43758.5453;
+  const rnd = seed - Math.floor(seed);
+  const envelope =
+    0.5 + 0.5 * Math.sin(Math.PI * (index / (BAR_COUNT - 1)));
+  const ripple =
+    0.6 + 0.4 * (0.5 + 0.5 * Math.sin(index / 3.2 + Math.sin(index / 11)));
+  const height = 6 + rnd * 16 * envelope * ripple + envelope * 10;
+  return Math.min(32, Math.max(4, Math.round(height)));
+});
+
+/** Wide animated spectrum-style visualizer embedded in the HUD's lower section. */
 export function Visualizer() {
   return (
     <div className="visualizer" aria-hidden="true">
@@ -13,8 +21,8 @@ export function Visualizer() {
           key={index}
           style={{
             height: `${height}px`,
-            animationDelay: `${(index % 12) * -0.12}s`,
-            animationDuration: `${1.6 + (index % 5) * 0.18}s`,
+            animationDelay: `${-((index % 14) * 0.1)}s`,
+            animationDuration: `${1.15 + (index % 7) * 0.13}s`,
           }}
         />
       ))}

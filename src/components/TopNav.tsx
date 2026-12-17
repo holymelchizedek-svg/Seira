@@ -1,5 +1,6 @@
 import { useClock } from "../hooks/useClock";
 import { ipc } from "../services/ipc";
+import type { MouseEvent } from "react";
 import type { NavItem, ViewId } from "../types/app";
 
 interface TopNavProps {
@@ -8,12 +9,18 @@ interface TopNavProps {
   onNavigate: (id: ViewId) => void;
 }
 
-/** Horizontal primary navigation with search, clock and window controls. */
+/** Horizontal primary navigation with search, volume, profile, clock and window controls. */
 export function TopNav({ items, active, onNavigate }: TopNavProps) {
   const time = useClock();
 
+  const handleDoubleClick = (event: MouseEvent<HTMLElement>) => {
+    if (event.target === event.currentTarget) {
+      ipc.toggleMaximize();
+    }
+  };
+
   return (
-    <header className="topnav" data-tauri-drag-region onDoubleClick={ipc.toggleMaximize}>
+    <header className="topnav" data-tauri-drag-region onDoubleClick={handleDoubleClick}>
       <nav className="topnav-links" aria-label="Primary">
         {items.map((item) => (
           <button
@@ -45,6 +52,8 @@ export function TopNav({ items, active, onNavigate }: TopNavProps) {
         <div className="avatar" title="SEIRA user">
           S<span className="avatar-dot" />
         </div>
+
+        <span className="nav-divider" aria-hidden="true" />
 
         <span className="clock">{time}</span>
 

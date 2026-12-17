@@ -5,7 +5,13 @@ export interface AppInfo {
   version: string;
 }
 
-export type ViewId = "music" | "library" | "albums" | "playlists" | "discover";
+export type ViewId =
+  | "music"
+  | "media"
+  | "library"
+  | "playlists"
+  | "discover"
+  | "radio";
 
 export interface NavItem {
   id: ViewId;
